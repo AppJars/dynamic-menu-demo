@@ -54,9 +54,11 @@ Three views exist purely so menu entries can target real routes and be gated by 
 | `reports/:period?` | `@RolesAllowed({"MANAGER", "ADMIN"})` | has a route parameter, which the editor asks for |
 | `audit` | `@RolesAllowed("ADMIN")` | the seeded Audit log entry points here |
 
-The seeded menu leaves one slot free under the five-item limit of the free version. The intended
-exercise: create an entry pointing at `reports`, give it `MANAGER` and `ADMIN` as sufficient roles,
-and switch accounts to watch it come and go.
+Only two of the seeded entries count towards the five-item limit of the free version: the
+Administration section has no URL of its own and the Menu editor entry opens a view of an AppJar, so
+neither is counted, and three slots are left. The intended exercise: create an entry pointing at
+`reports`, give it `MANAGER` and `ADMIN` as sufficient roles, and switch accounts to watch it come and
+go.
 
 ### Resetting the sample menu
 
@@ -85,7 +87,7 @@ All of the appjar's properties, in `src/main/resources/application.properties`:
 | `com.appjars.dynamicmenu.url.views.menuitemsview` | `dm/list` | Route the menu item editor is mounted at |
 | `appjars.dynamicmenu.icon.size` | `MEDIUM` | Application-wide default icon size (`SMALL`, `MEDIUM`, `LARGE`), overridable per entry in the editor |
 
-The demo's own settings live in the same file, grouped by datasource, JPA, Vaadin and logging.
+The demo's own settings live in the same file, grouped by datasource, JPA and Vaadin.
 
 ## What the appjar does
 
@@ -116,7 +118,8 @@ The demo's own settings live in the same file, grouped by datasource, JPA, Vaadi
 
 ## License
 
-This demo runs in free mode: every feature is fully functional, limited to 5 menu items in
-total. A full license removes the limit — nothing else changes. Get one at
+This demo runs in free mode: every feature is fully functional, limited to 5 menu items.
+Separators, items without a URL of their own and items that open a view provided by an AppJar, like
+the menu editor, are not counted. A full license removes the limit — nothing else changes. Get one at
 [appjars.com](https://www.appjars.com), or read the
 [AppJars documentation](https://docs.appjars.com).
