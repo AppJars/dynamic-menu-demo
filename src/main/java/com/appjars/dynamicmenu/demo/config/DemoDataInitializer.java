@@ -36,9 +36,10 @@ import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
 /**
- * Seeds a sample menu of four entries, one per way of deciding who sees it, leaving a slot free
- * under the five-item limit of the free version. Runs only when the menu is empty: delete
- * {@code ./data} to seed it again.
+ * Seeds a sample menu of four entries, one per way of deciding who sees it. Only two of them count
+ * towards the five-item limit of the free version: the section has no URL of its own and the editor
+ * entry opens a view of an AppJar. Runs only when the menu is empty: delete {@code ./data} to seed
+ * it again.
  */
 @Component
 public class DemoDataInitializer {
@@ -74,13 +75,15 @@ public class DemoDataInitializer {
 
     MenuItemDto section = item("Administration", VAADIN_ICONS, VaadinIcon.FOLDER_OPEN.name());
     section.setTooltip("A parent item: it groups children instead of navigating anywhere, and it "
-        + "disappears when none of them is visible");
+        + "disappears when none of them is visible. Having no URL, it does not count towards the "
+        + "free version limit");
     section.setExpandedByDefault(true);
     MenuItemDto savedSection = save(section);
 
     MenuItemDto editor = item("Menu editor", VAADIN_ICONS, VaadinIcon.LIST.name());
     editor.setTooltip("Follows the access rules of its own target: the editor is @PermitAll, so this "
-        + "entry shows up as soon as you sign in, whatever your role");
+        + "entry shows up as soon as you sign in, whatever your role. Opening a view of an AppJar, "
+        + "it does not count towards the free version limit");
     editor.setInternalUrl(editorUrl);
     editor.setOnlyRenderIfAllowed(true);
     editor.setParent(savedSection);
